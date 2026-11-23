@@ -1,0 +1,24 @@
+{
+  "name": "social-media-app",
+  "version": "1.0.0",
+  "description": "A social media web application built with vanilla JavaScript, HTML, CSS, and the Noroff API. Features user authentication, posts management, profiles, and social interactions.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CesarCS9/social-media-app.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/CesarCS9/social-media-app/issues"
+  },
+  "homepage": "https://github.com/CesarCS9/social-media-app#readme",
+  "devDependencies": {
+    "prettier": "^3.10.1"
+  }
+}

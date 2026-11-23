@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post</title>
+</head>
+<body>
+    <header class="header">
+    <nav class="navbar" aria-label="Main navigation">
+
+      <!-- Logo -->
+      <a href="index.html" class="navbar__brand">
+        <i class="fa-solid fa-feather"></i>
+        <span>VibeLine</span>
+      </a>
+
+      <!-- Navigation links -->
+      <ul class="navbar__links">
+        <li>
+          <a href="index.html" aria-current="page">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="profile.html">
+            <i class="fa-solid fa-user"></i>
+            <span>Profile</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- Logout -->
+      <button class="navbar__logout" id="logout" type="button">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span>Logout</span>
+      </button>
+
+    </nav>
+  </header>
+  <main>
+  <p id="message"></p>
+
+  <article id="post" class="post-card" hidden>
+    <div class="post-card__author">
+      <img id="author-avatar" src="assets/images/default-avatar.png" alt="" />
+      <div>
+        <h1 id="author-name"></h1>
+        <p id="post-date"></p>
+      </div>
+    </div>
+
+    <h2 id="post-title"></h2>
+    <p id="post-body"></p>
+
+    <!-- Likes and comments -->
+    <div id="post-actions" hidden>
+      <button type="button" id="like-button">♥ <span id="like-count">0</span></button>
+      <span id="comment-count"></span>
+    </div>
+  </article>
+
+  <!-- comments -->
+  <section id="comments" hidden>
+    <h3>Comments</h3>
+    <ul id="comments-list"></ul>
+    <form id="comment-form">
+      <input type="text" id="comment-input" placeholder="Escribe un comentario..." required />
+      <button type="submit">send</button>
+    </form>
+  </section>
+</main>
+</body>
+</html>

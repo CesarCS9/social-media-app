@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+</head>
+
+<body>
+  <header class="header">
+    <nav class="navbar" aria-label="Main navigation">
+
+      <!-- Logo -->
+      <a href="index.html" class="navbar__brand">
+        <i class="fa-solid fa-feather"></i>
+        <span>VibeLine</span>
+      </a>
+
+      <!-- Navigation links -->
+      <ul class="navbar__links">
+        <li>
+          <a href="index.html" aria-current="page">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="profile.html">
+            <i class="fa-solid fa-user"></i>
+            <span>Profile</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- Logout -->
+      <button class="navbar__logout" id="logout" type="button">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span>Logout</span>
+      </button>
+
+    </nav>
+  </header>
+
+  
+<main class="feed">
+
+  <h1>Feed</h1>
+
+  <!-- Create post -->
+  <section class="create-post">
+    <form id="post-form">
+
+      <div class="create-post__content">
+
+        <img
+          src="assets/images/default-avatar.png"
+          alt="Your profile picture"
+          class="create-post__avatar"
+          id="user-avatar"
+        />
+
+        <label for="post-content" class="sr-only">
+          What's on your mind?
+        </label>
+
+        <textarea
+          id="post-content"
+          name="body"
+          placeholder="What's on your mind?"
+          required
+        ></textarea>
+
+      </div>
+
+      <div class="create-post__actions">
+        <button type="submit" id="post-button">
+          Post
+        </button>
+      </div>
+
+    </form>
+  </section>
+
+  <!-- Posts feed -->
+  <section class="posts-feed">
+
+    <h2>Recent posts</h2>
+
+    <div id="posts-container">
+      
+    </div>
+
+  </section>
+
+</main>
+
+</body>
+
+</html>
