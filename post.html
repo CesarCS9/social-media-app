@@ -1,76 +1,115 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Post</title>
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Post | VibeLine</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+
+  <body>
     <header class="header">
-    <nav class="navbar" aria-label="Main navigation">
+      <nav class="navbar" aria-label="Main navigation">
+        <a href="index.html" class="navbar__brand" aria-label="VibeLine home">
+          <i class="fa-solid fa-feather"></i>
+          <span class="navbar__label">VibeLine</span>
+        </a>
 
-      <!-- Logo -->
-      <a href="index.html" class="navbar__brand">
-        <i class="fa-solid fa-feather"></i>
-        <span>VibeLine</span>
-      </a>
+        <ul class="navbar__links">
+          <li>
+            <a href="index.html" class="navbar__link" aria-label="Home">
+              <i class="fa-solid fa-house"></i>
+              <span class="navbar__label">Home</span>
+            </a>
+          </li>
+          <li>
+            <a href="profile.html" class="navbar__link" aria-label="Profile">
+              <i class="fa-solid fa-user"></i>
+              <span class="navbar__label">Profile</span>
+            </a>
+          </li>
+        </ul>
 
-      <!-- Navigation links -->
-      <ul class="navbar__links">
-        <li>
-          <a href="index.html" aria-current="page">
-            <i class="fa-solid fa-house"></i>
-            <span>Home</span>
-          </a>
-        </li>
+        <button
+          class="navbar__logout"
+          id="logout"
+          type="button"
+          aria-label="Logout"
+        >
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span class="navbar__label">Logout</span>
+        </button>
+      </nav>
+    </header>
 
-        <li>
-          <a href="profile.html">
-            <i class="fa-solid fa-user"></i>
-            <span>Profile</span>
-          </a>
-        </li>
-      </ul>
+    <main class="post-page">
+      <p id="post-message" class="form-message" role="status"></p>
 
-      <!-- Logout -->
-      <button class="navbar__logout" id="logout" type="button">
-        <i class="fa-solid fa-right-from-bracket"></i>
-        <span>Logout</span>
-      </button>
+      <article id="post" class="post-card" hidden>
+        <div class="post-card__header">
+          <img
+            id="author-avatar"
+            class="post-card__avatar"
+            src="assets/images/default-avatar.png"
+            alt="Author profile picture"
+          />
+          <div class="post-card__author">
+            <a id="author-link" class="post-card__author-name" href="profile.html"></a>
+            <p id="post-date" class="post-card__date"></p>
+          </div>
+        </div>
 
-    </nav>
-  </header>
-  <main>
-  <p id="message"></p>
+        <h1 id="post-title" class="post-card__title"></h1>
+        <p id="post-body" class="post-card__body"></p>
 
-  <article id="post" class="post-card" hidden>
-    <div class="post-card__author">
-      <img id="author-avatar" src="assets/images/default-avatar.png" alt="" />
-      <div>
-        <h1 id="author-name"></h1>
-        <p id="post-date"></p>
-      </div>
-    </div>
+        <!-- Only visible if you are the author -->
+        <div id="post-owner-actions" class="post-card__actions" hidden>
+          <button type="button" id="edit-button" class="button button--secondary">
+            Edit
+          </button>
+          <button type="button" id="delete-button" class="button button--danger">
+            Delete
+          </button>
+        </div>
+      </article>
 
-    <h2 id="post-title"></h2>
-    <p id="post-body"></p>
+      <!-- Edit form (hidden until you press Edit) -->
+      <section id="edit-section" class="edit-post" hidden>
+        <h2 class="edit-post__title">Edit post</h2>
+        <form id="edit-form" class="edit-post__form">
+          <input
+            type="text"
+            id="edit-title"
+            name="title"
+            class="edit-post__input"
+            placeholder="Title"
+            aria-label="Post title"
+            required
+          />
+          <textarea
+            id="edit-body"
+            name="body"
+            class="edit-post__text"
+            placeholder="What's on your mind?"
+            aria-label="Post text"
+          ></textarea>
 
-    <!-- Likes and comments -->
-    <div id="post-actions" hidden>
-      <button type="button" id="like-button">♥ <span id="like-count">0</span></button>
-      <span id="comment-count"></span>
-    </div>
-  </article>
+          <p id="edit-message" class="form-message" role="alert"></p>
 
-  <!-- comments -->
-  <section id="comments" hidden>
-    <h3>Comments</h3>
-    <ul id="comments-list"></ul>
-    <form id="comment-form">
-      <input type="text" id="comment-input" placeholder="Escribe un comentario..." required />
-      <button type="submit">send</button>
-    </form>
-  </section>
-</main>
-</body>
+          <div class="edit-post__actions">
+            <button type="submit" class="button button--primary">Save</button>
+            <button type="button" id="cancel-button" class="button button--secondary">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script type="module" src="js/pages/post.js"></script>
+  </body>
 </html>

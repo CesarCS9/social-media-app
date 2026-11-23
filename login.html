@@ -3,33 +3,52 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Log in</title>
+    <title>Log in | VibeLine</title>
+    <link rel="stylesheet" href="css/styles.css" />
   </head>
-  <body>
-    <main>
-      <div>
-        <h1>VibeLine</h1>
-        <p>Log in to your account</p>
+  <body class="auth-page">
+    <main class="auth">
+      <div class="auth__header">
+        <h1 class="auth__logo">VibeLine</h1>
+        <p class="auth__subtitle">Log in to your account</p>
       </div>
-      <form action="">
-        <div>
-          <label for="email"></label>
-          <input type="email" name="email" id="email" placeholder="Email" required />
-        </div>
 
-        <div>
-            <label for="password"></label>
-            <input type="password" name="password" id="password" placeholder="Password" required>
-        </div>
-        <div>
-            <button type="submit">Log in</button>
-        </div>
+      <form id="login-form" class="auth__form">
+        <input
+          type="email"
+          id="email"
+          name="email"
+          class="auth__input"
+          placeholder="Email"
+          aria-label="Email"
+          autocomplete="email"
+          required
+        />
+
+        <input
+          type="password"
+          id="password"
+          name="password"
+          class="auth__input"
+          placeholder="Password"
+          aria-label="Password"
+          autocomplete="current-password"
+          required
+        />
+
+        <p id="login-message" class="form-message" role="alert"></p>
+
+        <button type="submit" id="login-button" class="button button--primary">
+          Log in
+        </button>
       </form>
-      <div>
-        <p>Don´t have an account?</p>
+
+      <p class="auth__footer">
+        Don't have an account?
         <a href="register.html">Register</a>
-      </div>
+      </p>
     </main>
+
     <script type="module" src="js/pages/login.js"></script>
   </body>
 </html>

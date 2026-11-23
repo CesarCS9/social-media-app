@@ -3,42 +3,78 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Register</title>
+    <title>Register | VibeLine</title>
+    <link rel="stylesheet" href="css/styles.css" />
   </head>
-  <body>
-    <main>
-      <div>
-        <h1>VibeLine</h1>
-        <p>Create a new account</p>
+  <body class="auth-page">
+    <main class="auth">
+      <div class="auth__header">
+        <h1 class="auth__logo">VibeLine</h1>
+        <p class="auth__subtitle">Create a new account</p>
       </div>
-      <form id="signupForm">
-        <div>
-          <label for="name"></label>
-          <input type="name" name="name" id="name" placeholder="Name" required />
-        </div>
 
-        <div>
-            <label for="email"></label>
-            <input type="email" name="email" id="email" placeholder="Email" required>
-        </div>
+      <form id="register-form" class="auth__form">
+        <input
+          type="text"
+          id="name"
+          name="name"
+          class="auth__input"
+          placeholder="Name"
+          aria-label="Name"
+          autocomplete="username"
+          pattern="[A-Za-z0-9_]+"
+          title="Only letters, numbers and underscore (_). No spaces."
+          required
+        />
 
-        <div>
-            <label for="password"></label>
-            <input type="password" name="password" id="password" placeholder="Password" minlength="8" required>
-        </div>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          class="auth__input"
+          placeholder="Email (@stud.noroff.no)"
+          aria-label="Email"
+          autocomplete="email"
+          required
+        />
 
-        <div>
-            <label for="confirmPassword"></label>
-            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm password" minlength="8" required>
-        </div>
-        <div>
-            <button type="submit">Register</button>
-        </div>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          class="auth__input"
+          placeholder="Password (min. 8 characters)"
+          aria-label="Password"
+          autocomplete="new-password"
+          minlength="8"
+          required
+        />
+
+        <input
+          type="password"
+          id="confirm-password"
+          name="confirmPassword"
+          class="auth__input"
+          placeholder="Confirm password"
+          aria-label="Confirm password"
+          autocomplete="new-password"
+          minlength="8"
+          required
+        />
+
+        <p id="register-message" class="form-message" role="alert"></p>
+
+        <button type="submit" id="register-button" class="button button--primary">
+          Register
+        </button>
       </form>
-      <div>
-        <p>Already have an account?</p>
+
+      <p class="auth__footer">
+        Already have an account?
         <a href="login.html">Log in</a>
-      </div>
+      </p>
     </main>
+
+    <script type="module" src="js/pages/register.js"></script>
   </body>
 </html>
