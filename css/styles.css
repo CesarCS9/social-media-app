@@ -79,10 +79,7 @@ textarea {
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-}
-
-.button:hover {
-  opacity: 0.9;
+  transition: background 0.3s ease;
 }
 
 .button:disabled {
@@ -95,14 +92,29 @@ textarea {
   color: var(--white);
 }
 
+/* Magenta turns blue on hover */
+.button--primary:hover:not(:disabled) {
+  background: var(--blue);
+}
+
 .button--secondary {
   background: var(--blue);
   color: var(--white);
 }
 
+/* Blue turns magenta on hover */
+.button--secondary:hover:not(:disabled) {
+  background: var(--magenta);
+}
+
 .button--danger {
   background: var(--error);
   color: var(--white);
+}
+
+/* Danger gets darker instead of changing color, so it still reads as "danger" */
+.button--danger:hover:not(:disabled) {
+  background: #8e1b1b;
 }
 
 /* ==========================

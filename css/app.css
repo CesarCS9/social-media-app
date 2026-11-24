@@ -6,3 +6,42 @@
    - Single post page and edit form
    - Profile, tabs and modal
    ========================================== */
+
+
+   /* ==========================
+   NAVBAR
+   ========================== */
+
+   .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem;
+      background-image: url("../assets/images/background.jpg");
+      background-size: cover;
+      background-position: center;
+   }
+
+   .navbar__brand {
+      text-decoration: none;
+   }
+
+   .navbar ul {
+      list-style: none;
+   }
+
+   .navbar__links {
+      display: flex;
+      gap: 1rem;
+   }
+
+   .navbar__link {
+      text-decoration: none;
+      color: var(--white);
+   }
+
+   .navbar__logout {
+      background: none;
+      border: none;
+      cursor: pointer;
+   }
