@@ -1,0 +1,122 @@
+/* ==========================================
+   styles.css
+   Shared styles for ALL pages:
+   - Variables (colors)
+   - Reset and base styles
+   - Buttons and form messages
+   ========================================== */
+
+/* ==========================
+   VARIABLES
+   ========================== */
+:root {
+  --blue: #3736c9;
+  --navy: #17165c;
+  --magenta: #d41483;
+  --purple: #751477;
+  --white: #ffffff;
+  --soft-gray: #f7f7fb;
+  --border-gray: #e6e6ef;
+  --text: #45455a;
+
+  --error: #c62828;
+  --success: #2e7d32;
+
+  --radius: 8px;
+
+  --font-main: 'Noto Sans', system-ui, sans-serif;
+}
+
+/* ==========================
+   RESET AND BASE
+   ========================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Makes the hidden attribute always work */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  font-family:var(--font-main);
+  line-height: 1.5;
+  background: var(--soft-gray);
+  color: var(--text);
+}
+
+h1,
+h2,
+h3 {
+  color: var(--navy);
+}
+
+a {
+  color: var(--blue);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+/* ==========================
+   BUTTONS
+   ========================== */
+.button {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:hover {
+  opacity: 0.9;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button--primary {
+  background: var(--magenta);
+  color: var(--white);
+}
+
+.button--secondary {
+  background: var(--blue);
+  color: var(--white);
+}
+
+.button--danger {
+  background: var(--error);
+  color: var(--white);
+}
+
+/* ==========================
+   FORM MESSAGES
+   ========================== */
+.form-message {
+  min-height: 1.2em;
+  font-size: 0.9rem;
+}
+
+.form-message--error {
+  color: var(--error);
+}
+
+.form-message--success {
+  color: var(--success);
+}

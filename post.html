@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -8,7 +8,14 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/app.css" />
   </head>
 
   <body>
@@ -58,7 +65,11 @@
             alt="Author profile picture"
           />
           <div class="post-card__author">
-            <a id="author-link" class="post-card__author-name" href="profile.html"></a>
+            <a
+              id="author-link"
+              class="post-card__author-name"
+              href="profile.html"
+            ></a>
             <p id="post-date" class="post-card__date"></p>
           </div>
         </div>
@@ -68,10 +79,18 @@
 
         <!-- Only visible if you are the author -->
         <div id="post-owner-actions" class="post-card__actions" hidden>
-          <button type="button" id="edit-button" class="button button--secondary">
+          <button
+            type="button"
+            id="edit-button"
+            class="button button--secondary"
+          >
             Edit
           </button>
-          <button type="button" id="delete-button" class="button button--danger">
+          <button
+            type="button"
+            id="delete-button"
+            class="button button--danger"
+          >
             Delete
           </button>
         </div>
@@ -102,7 +121,11 @@
 
           <div class="edit-post__actions">
             <button type="submit" class="button button--primary">Save</button>
-            <button type="button" id="cancel-button" class="button button--secondary">
+            <button
+              type="button"
+              id="cancel-button"
+              class="button button--secondary"
+            >
               Cancel
             </button>
           </div>
