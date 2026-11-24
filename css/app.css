@@ -7,41 +7,252 @@
    - Profile, tabs and modal
    ========================================== */
 
-
-   /* ==========================
+/* ==========================
    NAVBAR
    ========================== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
 
-   .navbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 2rem;
-      background-image: url("../assets/images/background.jpg");
-      background-size: cover;
-      background-position: center;
-   }
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  background-image: url('../assets/images/background.jpg');
+  background-size: cover;
+  background-position: center;
+}
 
-   .navbar__brand {
-      text-decoration: none;
-   }
+/* Shared look for the logo, the links and the logout button */
+.navbar__brand,
+.navbar__link,
+.navbar__logout {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--white);
+  text-decoration: none;
+}
 
-   .navbar ul {
-      list-style: none;
-   }
+.navbar__links {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+}
 
-   .navbar__links {
-      display: flex;
-      gap: 1rem;
-   }
+.navbar__logout {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+}
 
-   .navbar__link {
-      text-decoration: none;
-      color: var(--white);
-   }
+.navbar__link:hover,
+.navbar__logout:hover {
+  opacity: 0.7;
+}
 
-   .navbar__logout {
-      background: none;
-      border: none;
-      cursor: pointer;
-   }
+/* ==========================
+   FEED
+   ========================== */
+.feed {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.feed h1,
+.posts-feed__title {
+  font-size: 1.8rem;
+}
+
+.posts-feed__title {
+  margin-bottom: 1rem;
+}
+
+/* Search */
+.search__form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.search__input {
+  flex: 1;
+}
+
+.search__button {
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: var(--radius);
+  background: linear-gradient(90deg, var(--blue), var(--magenta));
+  color: var(--white);
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+
+.search__button:hover {
+  opacity: 0.7;
+}
+
+/* Create post */
+.create-post__form {
+  padding: 1rem;
+  background: var(--white);
+  border: 1px solid var(--border-gray);
+  border-radius: var(--radius);
+}
+
+.create-post__content {
+  display: flex;
+  gap: 1rem;
+}
+
+.create-post__avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.create-post__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.create-post__text {
+  height: 100px;
+  resize: none;
+}
+
+.create-post__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.5rem;
+}
+
+/* Text fields shared by search and create post */
+.search__input,
+.create-post__title,
+.create-post__text {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.search__input:focus,
+.create-post__title:focus,
+.create-post__text:focus {
+  outline: 2px solid var(--blue);
+}
+
+/* ==========================
+   POST CARD
+   ========================== */
+.posts-feed__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.post-card {
+  padding: 1rem;
+  background: var(--white);
+  border: 1px solid var(--border-gray);
+  border-radius: var(--radius);
+}
+
+.post-card__header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.post-card__avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.post-card__author-name {
+  font-weight: 600;
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.post-card__author-name:hover {
+  color: var(--blue);
+}
+
+.post-card__date {
+  font-size: 0.8rem;
+}
+
+.post-card__title {
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+}
+
+/* Keeps the line breaks the user wrote */
+.post-card__body {
+  white-space: pre-line;
+}
+
+.post-card__actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+/* ==========================
+   RESPONSIVE
+   ========================== */
+@media (max-width: 767px) {
+  /* Navbar goes to the bottom with icons only */
+  .header {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+  }
+
+  .navbar {
+    padding: 0.75rem 1rem;
+  }
+
+  .navbar__brand,
+  .navbar__label {
+    display: none;
+  }
+
+  /* Three equal columns: Home + Profile take two, Logout takes one */
+  .navbar__links {
+    flex: 2;
+    justify-content: space-around;
+  }
+
+  .navbar__logout {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .navbar i {
+    font-size: 1.4rem;
+  }
+
+  /* Space so the fixed navbar doesn't cover the content */
+  body {
+    padding-bottom: 4.5rem;
+  }
+}
