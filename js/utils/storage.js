@@ -1,16 +1,16 @@
-'use strict';
+"use strict";
 
-const TOKEN_KEY = 'token';
-const NAME_KEY = 'name';
-const API_KEY_KEY = 'apiKey';
+const TOKEN_KEY = "token";
+const NAME_KEY = "name";
+const API_KEY_KEY = "apiKey";
 
-/** 
-* Saves the user session in localStorage
-* @param {string} token - the access token returned by the API
-* @param {string} name - The username
-* */
+/**
+ * Saves the user session in localStorage
+ * @param {string} token - the access token returned by the API
+ * @param {string} name - The username
+ * */
 
-export function saveSession (token,name) {
+export function saveSession(token, name) {
   localStorage.setItem(TOKEN_KEY, token);
   localStorage.setItem(NAME_KEY, name);
 }
@@ -37,7 +37,7 @@ export function getApiKey() {
  * @returns {string|null} The token or null if there is no session
  */
 
-export function getToken(){
+export function getToken() {
   return localStorage.getItem(TOKEN_KEY);
 }
 
@@ -54,7 +54,7 @@ export function getName() {
  * @returns {boolean} True if there is a token saved
  */
 
-export function isLoggedIn(){
+export function isLoggedIn() {
   return getToken() !== null;
 }
 
@@ -62,7 +62,7 @@ export function isLoggedIn(){
  * Removes all session data (When user logout)
  */
 
-export function clearSession(){
+export function clearSession() {
   localStorage.removeItem(TOKEN_KEY);
   localStorage.removeItem(NAME_KEY);
   localStorage.removeItem(API_KEY_KEY);

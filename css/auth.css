@@ -72,13 +72,13 @@
    FOOTER LINK
    ========================== */
 
-   .auth__footer {
-      margin-top: 1.5rem;
-      text-align: center;
-      font-size: 0.9rem;
-   }
+.auth__footer {
+  margin-top: 1.5rem;
+  text-align: center;
+  font-size: 0.9rem;
+}
 
-   .auth__footer a {
-      font-weight: 600;
-      text-decoration: none;
-   }
+.auth__footer a {
+  font-weight: 600;
+  text-decoration: none;
+}

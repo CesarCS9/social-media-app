@@ -1,9 +1,8 @@
-
 import { registerUser } from "../auth/auth.js";
 
 const form = document.querySelector("#register-form");
 const message = document.querySelector("#register-message");
-const button = document.querySelector('#register-button');
+const button = document.querySelector("#register-button");
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -30,7 +29,6 @@ form.addEventListener("submit", async (event) => {
     setTimeout(() => {
       window.location.href = "login.html";
     }, 2000);
-
   } catch (error) {
     message.textContent = error.message;
     message.className = "form-message form-message--error";

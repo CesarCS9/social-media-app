@@ -21,7 +21,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 1.5rem;
-  background-image: url('../assets/images/background.jpg');
+  background-image: url("../assets/images/background.jpg");
   background-size: cover;
   background-position: center;
 }
@@ -425,7 +425,7 @@
     padding-bottom: 4.5rem;
   }
 
-    /* Profile: header stacked and posts in one column */
+  /* Profile: header stacked and posts in one column */
   .profile__header {
     flex-direction: column;
     text-align: center;
