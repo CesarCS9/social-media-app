@@ -31,5 +31,19 @@ export function createPostCard(post) {
   cardDate.textContent = new Date(post.created).toLocaleDateString('en-GB');
   div.appendChild(cardDate);
 
+  const title = document.createElement('h2');
+  title.className = 'post-card__title';
+  card.appendChild(title);
+
+  const titleLink = document.createElement('a');
+  titleLink.href = `post.html?id=${post.id}`;
+  titleLink.textContent = post.title;
+  title.appendChild(titleLink);
+
+  const bodyText = document.createElement('p');
+  bodyText.className = 'post-card__body';
+  bodyText.textContent = post.body;
+  card.appendChild(bodyText);
+
   return card;
 }
