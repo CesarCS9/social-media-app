@@ -18,3 +18,11 @@ export async function createPost(title, body) {
   });
   return result.data;
 }
+
+/**
+ * Gets a single post by ids, including the author data
+ */
+export async function getPostById(id) {
+    const result = await apiRequest(`/social/posts/${id}?_author=true`);
+    return result.data;
+}
