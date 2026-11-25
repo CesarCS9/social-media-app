@@ -215,6 +215,175 @@
 }
 
 /* ==========================
+   PROFILE
+   ========================== */
+.profile {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.profile__header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: var(--white);
+  border: 1px solid var(--border-gray);
+  border-radius: var(--radius);
+}
+
+.profile__avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile__details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.profile__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.profile__name {
+  font-size: 1.6rem;
+}
+
+.profile__username {
+  font-size: 0.9rem;
+}
+
+.profile__stats {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.profile__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile__stat-number {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.profile__stat-label {
+  font-size: 0.85rem;
+}
+
+/* ==========================
+   TABS
+   ========================== */
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border-gray);
+  margin-bottom: 1rem;
+}
+
+.tabs__button {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: none;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.tabs__button:hover {
+  color: var(--blue);
+}
+
+/* Active tab: blue underline */
+.tabs__button--active {
+  color: var(--blue);
+  border-bottom-color: var(--blue);
+}
+
+/* Posts in two columns */
+.profile__posts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.profile__bio {
+  padding: 1rem;
+  background: var(--white);
+  border: 1px solid var(--border-gray);
+  border-radius: var(--radius);
+  white-space: pre-line;
+}
+
+/* ==========================
+   MODAL (edit profile)
+   ========================== */
+/* No "display" here: dialog is hidden by default until showModal() */
+.modal {
+  width: 90%;
+  max-width: 450px;
+  margin: auto;
+  padding: 1.5rem;
+  border: none;
+  border-radius: var(--radius);
+}
+
+.modal::backdrop {
+  background: rgba(23, 22, 92, 0.5);
+}
+
+.modal__form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.modal__label {
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.modal__input,
+.modal__text {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius);
+}
+
+.modal__input:focus,
+.modal__text:focus {
+  outline: 2px solid var(--blue);
+}
+
+.modal__text {
+  height: 100px;
+  resize: none;
+}
+
+.modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+/* ==========================
    RESPONSIVE
    ========================== */
 @media (max-width: 767px) {
@@ -254,5 +423,24 @@
   /* Space so the fixed navbar doesn't cover the content */
   body {
     padding-bottom: 4.5rem;
+  }
+
+    /* Profile: header stacked and posts in one column */
+  .profile__header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .profile__top {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .profile__stats {
+    justify-content: center;
+  }
+
+  .profile__posts {
+    grid-template-columns: 1fr;
   }
 }
