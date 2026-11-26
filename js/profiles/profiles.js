@@ -23,3 +23,29 @@ export async function getProfilePosts(name) {
   );
   return result.data;
 }
+
+/**
+ * Follows a profile.
+ * @param {string} name - The username of the profile to follow.
+ * @returns {Promise<object>} The API response.
+ * @throws {Error} If the request fails.
+ */
+export async function followProfile(name) {
+  const result = await apiRequest(`/social/profiles/${name}/follow`, {
+    method: 'PUT',
+  });
+  return result.data;
+}
+
+/**
+ * Unfollows a profile.
+ * @param {string} name - The username of the profile to unfollow.
+ * @returns {Promise<object>} The API response.
+ * @throws {Error} If the request fails.
+ */
+export async function unfollowProfile(name) {
+  const result = await apiRequest(`/social/profiles/${name}/unfollow`, {
+    method: 'PUT',
+  });
+  return result.data;
+}

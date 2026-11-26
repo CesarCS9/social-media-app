@@ -1,7 +1,12 @@
 import { protectPage, setupLogout } from '../ui/navigation.js';
 import { getName } from '../utils/storage.js';
-import { getProfile, getProfilePosts } from '../profiles/profiles.js';
-import { createPostCard  } from '../ui/renderPost.js';
+import {
+  getProfile,
+  getProfilePosts,
+  followProfile,
+  unfollowProfile,
+} from '../profiles/profiles.js';
+import { createPostCard } from '../ui/renderPost.js';
 
 protectPage();
 setupLogout();
@@ -25,6 +30,11 @@ const profileBio = document.querySelector('#profile-bio');
 
 const postsMessage = document.querySelector('#posts-message');
 const profilePosts = document.querySelector('#profile-posts');
+
+const tabPostsButton = document.getElementById('tab-posts');
+const tabBioButton = document.getElementById('tab-about');
+const panelPosts = document.querySelector('#panel-posts');
+const panelAbout = document.querySelector('#panel-about');
 
 async function loadProfile() {
   try {
@@ -54,28 +64,52 @@ async function loadProfile() {
 }
 
 async function loadProfilePosts() {
-    try {
-        postsMessage.textContent = 'Loading posts...';
-        postsMessage.className = 'form-message';
+  try {
+    postsMessage.textContent = 'Loading posts...';
+    postsMessage.className = 'form-message';
 
-        const posts = await getProfilePosts(profileName);
+    const posts = await getProfilePosts(profileName);
 
-        profilePosts.innerHTML = '';
-        if (posts.length === 0) {
-            postsMessage.textContent = 'No posts found.';
-            return;
-        } else {
-            postsMessage.textContent = '';
-            posts.forEach(post => {
-                profilePosts.appendChild(createPostCard(post));
-            });
-        }
+    profilePosts.innerHTML = '';
 
-    } catch (error) {
-        postsMessage.textContent = 'Failed to load posts. ' + error.message;
-        postsMessage.className = 'form-message form-message--error';
+    if (posts.length === 0) {
+      postsMessage.textContent = 'No posts found.';
+      return;
+    } else {
+      postsMessage.textContent = '';
+      posts.forEach((post) => {
+        profilePosts.appendChild(createPostCard(post));
+      });
     }
+  } catch (error) {
+    postsMessage.textContent = 'Failed to load posts. ' + error.message;
+    postsMessage.className = 'form-message form-message--error';
+  }
 }
+
+function showPostsTab() {
+  panelPosts.hidden = false;
+  panelAbout.hidden = true;
+
+  tabPostsButton.classList.add('tabs__button--active');
+  tabBioButton.classList.remove('tabs__button--active');
+
+  tabPostsButton.setAttribute('aria-selected', 'true');
+  tabBioButton.setAttribute('aria-selected', 'false');
+}
+
+function showBioTab() {
+  panelPosts.hidden = true;
+  panelAbout.hidden = false;
+
+  tabPostsButton.classList.remove('tabs__button--active');
+  tabBioButton.classList.add('tabs__button--active');
+  tabPostsButton.setAttribute('aria-selected', 'false');
+  tabBioButton.setAttribute('aria-selected', 'true');
+}
+
+tabPostsButton.addEventListener('click', showPostsTab);
+tabBioButton.addEventListener('click', showBioTab);
 
 loadProfile();
 loadProfilePosts();
