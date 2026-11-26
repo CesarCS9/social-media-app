@@ -1,6 +1,6 @@
 import { protectPage, setupLogout } from '../ui/navigation.js';
 import { createPostCard } from '../ui/renderPost.js';
-import { createPost, getPosts } from '../posts/posts.js';
+import { createPost, getPosts, searchPosts } from '../posts/posts.js';
 
 protectPage();
 setupLogout();
@@ -16,22 +16,30 @@ const postContentInput = document.querySelector('#post-content');
 const postMessage = document.querySelector('#post-message');
 const postButton = document.querySelector('#post-button');
 
+const searchForm = document.querySelector('#search-form');
+const searchInput = document.querySelector('#search-input');
+
+function renderPosts(posts) {
+  container.replaceChildren();
+  if (posts.length === 0) {
+    feedMessage.textContent = 'No posts found.';
+    return;
+  }
+
+  feedMessage.textContent = '';
+  posts.forEach((post) => {
+    const postCard = createPostCard(post);
+    container.appendChild(postCard);
+  });
+}
+
 async function loadPosts() {
   try {
     feedMessage.textContent = 'Loading posts...';
     feedMessage.className = 'form-message';
 
     const posts = await getPosts();
-    container.innerHTML = '';
-    if (posts.length === 0) {
-      feedMessage.textContent = 'No posts available.';
-    } else {
-      feedMessage.textContent = '';
-      posts.forEach((post) => {
-        const postCard = createPostCard(post);
-        container.appendChild(postCard);
-      });
-    }
+    renderPosts(posts);
   } catch (error) {
     feedMessage.textContent = error.message + ' Please try again later.';
     feedMessage.className = 'form-message form-message--error';
@@ -62,5 +70,26 @@ postForm.addEventListener('submit', async (event) => {
     postMessage.className = 'form-message form-message--error';
   } finally {
     postButton.disabled = false;
+  }
+});
+
+searchForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  const query = searchInput.value.trim();
+  if (!query) {
+    loadPosts();
+    return;
+  }
+
+  try {
+    feedMessage.textContent = 'Searching posts...';
+    feedMessage.className = 'form-message';
+
+    const posts = await searchPosts(query);
+    renderPosts(posts);
+  } catch (error) {
+    feedMessage.textContent = 'Failed to search posts. ' + error.message;
+    feedMessage.className = 'form-message form-message--error';
   }
 });

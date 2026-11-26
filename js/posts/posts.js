@@ -23,6 +23,16 @@ export async function createPost(title, body) {
  * Gets a single post by ids, including the author data
  */
 export async function getPostById(id) {
-    const result = await apiRequest(`/social/posts/${id}?_author=true`);
-    return result.data;
+  const result = await apiRequest(`/social/posts/${id}?_author=true`);
+  return result.data;
+}
+
+/**
+ * Search posts by title or body
+ */
+export async function searchPosts(query) {
+  const result = await apiRequest(
+    `/social/posts/search?q=${encodeURIComponent(query)}&_author=true`,
+  );
+  return result.data;
 }
