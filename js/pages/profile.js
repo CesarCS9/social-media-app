@@ -1,6 +1,7 @@
 import { protectPage, setupLogout } from '../ui/navigation.js';
 import { getName } from '../utils/storage.js';
-import { getProfile } from '../profiles/profiles.js';
+import { getProfile, getProfilePosts } from '../profiles/profiles.js';
+import { createPostCard  } from '../ui/renderPost.js';
 
 protectPage();
 setupLogout();
@@ -21,6 +22,9 @@ const postsCount = document.querySelector('#posts-count');
 const followingCount = document.querySelector('#following-count');
 const followersCount = document.querySelector('#followers-count');
 const profileBio = document.querySelector('#profile-bio');
+
+const postsMessage = document.querySelector('#posts-message');
+const profilePosts = document.querySelector('#profile-posts');
 
 async function loadProfile() {
   try {
@@ -49,4 +53,29 @@ async function loadProfile() {
   }
 }
 
+async function loadProfilePosts() {
+    try {
+        postsMessage.textContent = 'Loading posts...';
+        postsMessage.className = 'form-message';
+
+        const posts = await getProfilePosts(profileName);
+
+        profilePosts.innerHTML = '';
+        if (posts.length === 0) {
+            postsMessage.textContent = 'No posts found.';
+            return;
+        } else {
+            postsMessage.textContent = '';
+            posts.forEach(post => {
+                profilePosts.appendChild(createPostCard(post));
+            });
+        }
+
+    } catch (error) {
+        postsMessage.textContent = 'Failed to load posts. ' + error.message;
+        postsMessage.className = 'form-message form-message--error';
+    }
+}
+
 loadProfile();
+loadProfilePosts();
