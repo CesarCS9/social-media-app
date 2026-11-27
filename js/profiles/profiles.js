@@ -49,3 +49,23 @@ export async function unfollowProfile(name) {
   });
   return result.data;
 }
+
+/**
+ * Updates the bio and, optionally, the avatar of a profile.
+ * @param {string} name - The username of the profile to update.
+ * @param {string} bio - The new bio of the profile.
+ * @param {string} [avatarUrl] - The new avatar URL (empty to keep the current one).
+ * @returns {Promise<object>} The updated profile data.
+ * @throws {Error} If the request fails.
+ */
+export async function updateProfile(name, bio, avatarUrl) {
+  const body = { bio };
+  if (avatarUrl) {
+    body.avatar = { url: avatarUrl, alt: `${name}'s avatar` };
+  }
+  const result = await apiRequest(`/social/profiles/${name}`, {
+    method: 'PUT',
+    body: JSON.stringify(body),
+  });
+  return result.data;
+}

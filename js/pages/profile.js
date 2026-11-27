@@ -5,6 +5,7 @@ import {
   getProfilePosts,
   followProfile,
   unfollowProfile,
+  updateProfile,
 } from '../profiles/profiles.js';
 import { createPostCard } from '../ui/renderPost.js';
 
@@ -38,7 +39,16 @@ const panelAbout = document.querySelector('#panel-about');
 
 const followButton = document.getElementById('follow-button');
 
+const editProfileButton = document.getElementById('edit-profile-button');
+const modal = document.getElementById('edit-profile-modal');
+const avatarInput = document.getElementById('avatar-url');
+const bioInput = document.getElementById('bio-input');
+const editProfileMessage = document.getElementById('edit-profile-message');
+const cancelProfileButton = document.getElementById('cancel-profile-button');
+const updateProfileButton = document.getElementById('update-profile-button');
+
 let isFollowing = false;
+let currentProfile = null;
 
 // ==================== FUNCTIONS ====================
 
@@ -48,6 +58,7 @@ async function loadProfile() {
     profileMessage.className = 'form-message';
 
     const profile = await getProfile(profileName);
+    currentProfile = profile;
 
     profileAvatar.src =
       profile.avatar?.url || 'assets/images/default-avatar.png';
@@ -129,6 +140,49 @@ async function handleFollowClick() {
   }
 }
 
+function showEditProfileButton() {
+  if (profileName === getName()) {
+    editProfileButton.hidden = false;
+  }
+}
+
+function openModal() {
+  avatarInput.value = currentProfile.avatar?.url || '';
+  bioInput.value = currentProfile.bio || '';
+  editProfileMessage.textContent = '';
+  modal.showModal();
+}
+
+function closeModal() {
+  modal.close();
+}
+
+function handleUpdateProfile(event) {
+  event.preventDefault();
+  editProfileMessage.textContent = '';
+  editProfileMessage.className = 'form-message';
+
+  const bio = bioInput.value;
+  const avatarUrl = avatarInput.value;
+
+  updateProfileButton.disabled = true;
+
+  updateProfile(currentProfile.name, bio, avatarUrl)
+    .then((updatedProfile) => {
+      currentProfile = updatedProfile;
+      closeModal();
+      loadProfile();
+    })
+    .catch((error) => {
+      editProfileMessage.textContent =
+        'Failed to update profile. ' + error.message;
+      editProfileMessage.className = 'form-message form-message--error';
+    })
+    .finally(() => {
+      updateProfileButton.disabled = false;
+    });
+}
+
 function showPostsTab() {
   panelPosts.hidden = false;
   panelAbout.hidden = true;
@@ -157,5 +211,10 @@ followButton.addEventListener('click', handleFollowClick);
 tabPostsButton.addEventListener('click', showPostsTab);
 tabBioButton.addEventListener('click', showBioTab);
 
+editProfileButton.addEventListener('click', openModal);
+cancelProfileButton.addEventListener('click', closeModal);
+updateProfileButton.addEventListener('click', handleUpdateProfile);
+
 loadProfile();
 loadProfilePosts();
+showEditProfileButton();
