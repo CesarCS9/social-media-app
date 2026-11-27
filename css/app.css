@@ -141,7 +141,9 @@
 /* Text fields shared by search and create post */
 .search__input,
 .create-post__title,
-.create-post__text {
+.create-post__text,
+.edit-post__input,
+.edit-post__text {
   padding: 0.6rem 0.8rem;
   border: 1px solid var(--input-border);
   border-radius: var(--radius);
@@ -150,7 +152,9 @@
 
 .search__input:focus,
 .create-post__title:focus,
-.create-post__text:focus {
+.create-post__text:focus,
+.edit-post__input:focus,
+.edit-post__text:focus {
   outline: 2px solid var(--blue);
 }
 
@@ -389,6 +393,39 @@
 }
 
 .modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+/* ==========================
+   EDIT POST
+   ========================== */
+.edit-post {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--white);
+  border: 1px solid var(--border-gray);
+  border-radius: var(--radius);
+}
+
+.edit-post__title {
+  margin-bottom: 0.75rem;
+  font-size: 1.2rem;
+}
+
+.edit-post__form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.edit-post__text {
+  height: 100px;
+  resize: none;
+}
+
+.edit-post__actions {
   display: flex;
   justify-content: flex-end;
   gap: 0.5rem;

@@ -40,6 +40,8 @@ const followButton = document.getElementById('follow-button');
 
 let isFollowing = false;
 
+// ==================== FUNCTIONS ====================
+
 async function loadProfile() {
   try {
     profileMessage.textContent = 'Loading profile...';
@@ -127,8 +129,6 @@ async function handleFollowClick() {
   }
 }
 
-followButton.addEventListener('click', handleFollowClick);
-
 function showPostsTab() {
   panelPosts.hidden = false;
   panelAbout.hidden = true;
@@ -149,6 +149,10 @@ function showBioTab() {
   tabPostsButton.setAttribute('aria-selected', 'false');
   tabBioButton.setAttribute('aria-selected', 'true');
 }
+
+// ==================== EVENT LISTENERS ====================
+
+followButton.addEventListener('click', handleFollowClick);
 
 tabPostsButton.addEventListener('click', showPostsTab);
 tabBioButton.addEventListener('click', showBioTab);
