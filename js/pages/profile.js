@@ -36,6 +36,10 @@ const tabBioButton = document.getElementById('tab-about');
 const panelPosts = document.querySelector('#panel-posts');
 const panelAbout = document.querySelector('#panel-about');
 
+const followButton = document.getElementById('follow-button');
+
+let isFollowing = false;
+
 async function loadProfile() {
   try {
     profileMessage.textContent = 'Loading profile...';
@@ -52,6 +56,14 @@ async function loadProfile() {
     followersCount.textContent = profile._count.followers;
     profileBio.textContent =
       profile.bio || 'This user has not written a bio yet.';
+
+    if (profileName !== getName()) {
+      followButton.hidden = false;
+      isFollowing =
+        profile.followers?.some((follower) => follower.name === getName()) ||
+        false;
+      updateFollowButton();
+    }
 
     profileMessage.textContent = '';
 
@@ -86,6 +98,36 @@ async function loadProfilePosts() {
     postsMessage.className = 'form-message form-message--error';
   }
 }
+
+function updateFollowButton() {
+  if (isFollowing) {
+    followButton.textContent = 'Unfollow';
+  } else {
+    followButton.textContent = 'Follow';
+  }
+  followButton.setAttribute('aria-pressed', isFollowing);
+}
+
+async function handleFollowClick() {
+  try {
+    followButton.disabled = true;
+
+    if (isFollowing) {
+      await unfollowProfile(profileName);
+    } else {
+      await followProfile(profileName);
+    }
+    await loadProfile();
+  } catch (error) {
+    profileMessage.textContent =
+      'Failed to update follow status. ' + error.message;
+    profileMessage.className = 'form-message form-message--error';
+  } finally {
+    followButton.disabled = false;
+  }
+}
+
+followButton.addEventListener('click', handleFollowClick);
 
 function showPostsTab() {
   panelPosts.hidden = false;
