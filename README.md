@@ -15,6 +15,7 @@ The application includes user authentication, post management, profile pages and
 ![VibeLine Profile screenshot](assets/images/screenshot-1.png)
 
 ![VibeLine Feed screenshot](assets/images/screenshot-2.png)
+
 ## Built With
 
 - HTML
