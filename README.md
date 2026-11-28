@@ -4,16 +4,17 @@ VibeLine is a social media web application developed as part of my Front-End Dev
 
 The application allows users to create an account, share posts, discover content and interact with other users through a simple and responsive interface.
 
-[VibeLine screenshot 1](assets/images/screenshot-1.png)
-
-[VibeLine screenshot 2](assets/images/screenshot-2.png)
-
 ## Description
 
 VibeLine was built to provide a simple social media experience where users can share their thoughts, explore posts and connect with other profiles.
 
 The application includes user authentication, post management, profile pages and social interactions. It also features a profile editing modal that allows users to update their bio and profile picture.
 
+## Screenshots
+
+![VibeLine Profile screenshot](assets/images/screenshot-1.png)
+
+![VibeLine Feed screenshot](assets/images/screenshot-2.png)
 ## Built With
 
 - HTML
