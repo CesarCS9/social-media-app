@@ -1,11 +1,11 @@
-"use strict";
+'use strict';
 
-import { getToken, getApiKey } from "../utils/storage.js";
+import { getToken, getApiKey } from '../utils/storage.js';
 
-const BASE_URL = "https://v2.api.noroff.dev";
+const BASE_URL = 'https://v2.api.noroff.dev';
 
 export async function apiRequest(endpoint, options = {}) {
-  const headers = { "Content-Type": "application/json" };
+  const headers = { 'Content-Type': 'application/json' };
 
   const token = getToken();
   if (token) {
@@ -14,7 +14,7 @@ export async function apiRequest(endpoint, options = {}) {
 
   const apiKey = getApiKey();
   if (apiKey) {
-    headers["X-Noroff-API-Key"] = apiKey;
+    headers['X-Noroff-API-Key'] = apiKey;
   }
 
   const response = await fetch(BASE_URL + endpoint, { ...options, headers });
@@ -27,7 +27,7 @@ export async function apiRequest(endpoint, options = {}) {
   const result = await response.json();
 
   if (!response.ok) {
-    const message = result.errors?.[0]?.message || "Something went wrong.";
+    const message = result.errors?.[0]?.message || 'Something went wrong.';
     throw new Error(message);
   }
 

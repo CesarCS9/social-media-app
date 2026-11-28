@@ -1,5 +1,5 @@
-import { apiRequest } from "../api/client.js";
-import { saveSession, saveApiKey, clearSession } from "../utils/storage.js";
+import { apiRequest } from '../api/client.js';
+import { saveSession, saveApiKey, clearSession } from '../utils/storage.js';
 
 /**
  * Registers a new user.
@@ -11,8 +11,8 @@ import { saveSession, saveApiKey, clearSession } from "../utils/storage.js";
  */
 
 export async function registerUser(name, email, password) {
-  return apiRequest("/auth/register", {
-    method: "POST",
+  return apiRequest('/auth/register', {
+    method: 'POST',
     body: JSON.stringify({ name, email, password }),
   });
 }
@@ -26,8 +26,8 @@ export async function registerUser(name, email, password) {
  */
 
 export async function loginUser(email, password) {
-  const result = await apiRequest("/auth/login", {
-    method: "POST",
+  const result = await apiRequest('/auth/login', {
+    method: 'POST',
     body: JSON.stringify({ email, password }),
   });
 
@@ -36,9 +36,9 @@ export async function loginUser(email, password) {
   // Save the token first: the next request needs it
   saveSession(accessToken, name);
 
-  const keyResult = await apiRequest("/auth/create-api-key", {
-    method: "POST",
-    body: JSON.stringify({ name: "VibeLine Key" }),
+  const keyResult = await apiRequest('/auth/create-api-key', {
+    method: 'POST',
+    body: JSON.stringify({ name: 'VibeLine Key' }),
   });
 
   saveApiKey(keyResult.data.key);
@@ -49,5 +49,5 @@ export async function loginUser(email, password) {
  */
 export function logout() {
   clearSession();
-  window.location.href = "login.html";
+  window.location.href = 'login.html';
 }

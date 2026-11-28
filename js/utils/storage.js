@@ -1,8 +1,8 @@
-"use strict";
+'use strict';
 
-const TOKEN_KEY = "token";
-const NAME_KEY = "name";
-const API_KEY_KEY = "apiKey";
+const TOKEN_KEY = 'token';
+const NAME_KEY = 'name';
+const API_KEY_KEY = 'apiKey';
 
 /**
  * Saves the user session in localStorage

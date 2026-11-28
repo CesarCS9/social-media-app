@@ -1,10 +1,10 @@
-import { registerUser } from "../auth/auth.js";
+import { registerUser } from '../auth/auth.js';
 
-const form = document.querySelector("#register-form");
-const message = document.querySelector("#register-message");
-const button = document.querySelector("#register-button");
+const form = document.querySelector('#register-form');
+const message = document.querySelector('#register-message');
+const button = document.querySelector('#register-button');
 
-form.addEventListener("submit", async (event) => {
+form.addEventListener('submit', async (event) => {
   event.preventDefault();
 
   const name = form.name.value.trim();
@@ -13,8 +13,8 @@ form.addEventListener("submit", async (event) => {
   const confirmPassword = form.confirmPassword.value;
 
   if (password !== confirmPassword) {
-    message.textContent = "Passwords do not match.";
-    message.className = "form-message form-message--error";
+    message.textContent = 'Passwords do not match.';
+    message.className = 'form-message form-message--error';
     return;
   }
 
@@ -23,14 +23,14 @@ form.addEventListener("submit", async (event) => {
 
     // Disable button prevents duplicate submissions during the redirect delay
     button.disabled = true;
-    message.textContent = "Account created! Redirecting to log in...";
-    message.className = "form-message form-message--success";
+    message.textContent = 'Account created! Redirecting to log in...';
+    message.className = 'form-message form-message--success';
 
     setTimeout(() => {
-      window.location.href = "login.html";
+      window.location.href = 'login.html';
     }, 2000);
   } catch (error) {
     message.textContent = error.message;
-    message.className = "form-message form-message--error";
+    message.className = 'form-message form-message--error';
   }
 });

@@ -56,7 +56,7 @@ export async function updatePost(id, title, body) {
 /**
  * Delete a post
  * @param {string} id - The ID of the post to delete
- * @returns {Promise<void>} 
+ * @returns {Promise<void>}
  * @throws {Error} If the delete fails
  */
 export async function deletePost(id) {
