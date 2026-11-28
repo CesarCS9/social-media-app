@@ -46,6 +46,7 @@ const bioInput = document.getElementById('bio-input');
 const editProfileMessage = document.getElementById('edit-profile-message');
 const cancelProfileButton = document.getElementById('cancel-profile-button');
 const updateProfileButton = document.getElementById('update-profile-button');
+const editProfileForm = document.getElementById('edit-profile-form');
 
 let isFollowing = false;
 let currentProfile = null;
@@ -157,30 +158,28 @@ function closeModal() {
   modal.close();
 }
 
-function handleUpdateProfile(event) {
+async function handleUpdateProfile(event) {
   event.preventDefault();
-  editProfileMessage.textContent = '';
-  editProfileMessage.className = 'form-message';
 
-  const bio = bioInput.value;
-  const avatarUrl = avatarInput.value;
+  const bio = bioInput.value.trim();
+  const avatarUrl = avatarInput.value.trim();
 
-  updateProfileButton.disabled = true;
+  try {
+    updateProfileButton.disabled = true;
+    editProfileMessage.textContent = 'Saving...';
+    editProfileMessage.className = 'form-message';
 
-  updateProfile(currentProfile.name, bio, avatarUrl)
-    .then((updatedProfile) => {
-      currentProfile = updatedProfile;
-      closeModal();
-      loadProfile();
-    })
-    .catch((error) => {
-      editProfileMessage.textContent =
-        'Failed to update profile. ' + error.message;
-      editProfileMessage.className = 'form-message form-message--error';
-    })
-    .finally(() => {
-      updateProfileButton.disabled = false;
-    });
+    await updateProfile(profileName, bio, avatarUrl);
+    closeModal();
+    await loadProfile();
+    await loadProfilePosts();
+  } catch (error) {
+    editProfileMessage.textContent =
+      'Failed to update profile. ' + error.message;
+    editProfileMessage.className = 'form-message form-message--error';
+  } finally {
+    updateProfileButton.disabled = false;
+  }
 }
 
 function showPostsTab() {
@@ -213,7 +212,7 @@ tabBioButton.addEventListener('click', showBioTab);
 
 editProfileButton.addEventListener('click', openModal);
 cancelProfileButton.addEventListener('click', closeModal);
-updateProfileButton.addEventListener('click', handleUpdateProfile);
+editProfileForm.addEventListener('submit', handleUpdateProfile);
 
 loadProfile();
 loadProfilePosts();
